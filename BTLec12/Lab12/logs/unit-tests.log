@@ -1,0 +1,81 @@
+test_binary_slicing_and_short_final_chunk (test_hdfs.HdfsTests.test_binary_slicing_and_short_final_chunk) ... ok
+test_failed_datanode_recovers_and_persists (test_hdfs.HdfsTests.test_failed_datanode_recovers_and_persists) ... {"actor":"CHUNK_MANAGER","event":"file_sliced","file":"file.bin","size":21,"chunks":3,"chunk_size":8}
+{"actor":"HDFS_MASTER","event":"chunk_stored","chunk":104,"size":8,"nodes":["DataNode_1","DataNode_2"],"checksum_verified":true}
+{"actor":"HDFS_MASTER","event":"chunk_stored","chunk":105,"size":8,"nodes":["DataNode_2","DataNode_3"],"checksum_verified":true}
+{"actor":"HDFS_MASTER","event":"chunk_stored","chunk":106,"size":5,"nodes":["DataNode_3","DataNode_1"],"checksum_verified":true}
+{"actor":"HDFS_MASTER","event":"datanode_failed","node":"DataNode_2","affected":[104,105]}
+{"actor":"HDFS_MASTER","event":"under_replicated","chunk":104,"replicas":1,"target":2}
+{"actor":"HDFS_MASTER","event":"under_replicated","chunk":105,"replicas":1,"target":2}
+{"actor":"HDFS_MASTER","event":"replica_copied","chunk_id":104,"source":"DataNode_1","target":"DataNode_3","checksum_verified":true}
+{"actor":"HDFS_MASTER","event":"replica_copied","chunk_id":105,"source":"DataNode_3","target":"DataNode_1","checksum_verified":true}
+{"actor":"HDFS_MASTER","event":"replication_status","factor":2,"restored":true,"under_replicated":[]}
+{"actor":"HDFS_MASTER","event":"replication_status","factor":2,"restored":true,"under_replicated":[]}
+ok
+test_names_and_ids_are_stable_across_restart (test_hdfs.HdfsTests.test_names_and_ids_are_stable_across_restart) ... {"actor":"CHUNK_MANAGER","event":"file_sliced","file":"file.bin","size":1,"chunks":1,"chunk_size":8}
+{"actor":"HDFS_MASTER","event":"chunk_stored","chunk":104,"size":1,"nodes":["DataNode_1","DataNode_2"],"checksum_verified":true}
+{"actor":"CHUNK_MANAGER","event":"file_sliced","file":"new.bin","size":1,"chunks":1,"chunk_size":8}
+{"actor":"HDFS_MASTER","event":"chunk_stored","chunk":105,"size":1,"nodes":["DataNode_1","DataNode_2"],"checksum_verified":true}
+ok
+test_placement_records_two_distinct_real_copies (test_hdfs.HdfsTests.test_placement_records_two_distinct_real_copies) ... {"actor":"CHUNK_MANAGER","event":"file_sliced","file":"file.bin","size":21,"chunks":3,"chunk_size":8}
+{"actor":"HDFS_MASTER","event":"chunk_stored","chunk":104,"size":8,"nodes":["DataNode_1","DataNode_2"],"checksum_verified":true}
+{"actor":"HDFS_MASTER","event":"chunk_stored","chunk":105,"size":8,"nodes":["DataNode_2","DataNode_3"],"checksum_verified":true}
+{"actor":"HDFS_MASTER","event":"chunk_stored","chunk":106,"size":5,"nodes":["DataNode_3","DataNode_1"],"checksum_verified":true}
+ok
+test_repair_corruption_and_missing_file_on_online_nodes (test_hdfs.HdfsTests.test_repair_corruption_and_missing_file_on_online_nodes) ... {"actor":"CHUNK_MANAGER","event":"file_sliced","file":"file.bin","size":21,"chunks":3,"chunk_size":8}
+{"actor":"HDFS_MASTER","event":"chunk_stored","chunk":104,"size":8,"nodes":["DataNode_1","DataNode_2"],"checksum_verified":true}
+{"actor":"HDFS_MASTER","event":"chunk_stored","chunk":105,"size":8,"nodes":["DataNode_2","DataNode_3"],"checksum_verified":true}
+{"actor":"HDFS_MASTER","event":"chunk_stored","chunk":106,"size":5,"nodes":["DataNode_3","DataNode_1"],"checksum_verified":true}
+{"actor":"HDFS_MASTER","event":"replica_invalid","chunk":104,"node":"DataNode_1"}
+{"actor":"HDFS_MASTER","event":"replica_invalid","chunk":105,"node":"DataNode_2"}
+{"actor":"HDFS_MASTER","event":"replica_invalid","chunk":104,"node":"DataNode_1"}
+{"actor":"HDFS_MASTER","event":"under_replicated","chunk":104,"replicas":1,"target":2}
+{"actor":"HDFS_MASTER","event":"replica_invalid","chunk":105,"node":"DataNode_2"}
+{"actor":"HDFS_MASTER","event":"under_replicated","chunk":105,"replicas":1,"target":2}
+{"actor":"HDFS_MASTER","event":"replica_copied","chunk_id":104,"source":"DataNode_2","target":"DataNode_1","checksum_verified":true}
+{"actor":"HDFS_MASTER","event":"replica_copied","chunk_id":105,"source":"DataNode_3","target":"DataNode_1","checksum_verified":true}
+{"actor":"HDFS_MASTER","event":"replication_status","factor":2,"restored":true,"under_replicated":[]}
+{"actor":"HDFS_MASTER","event":"replication_status","factor":2,"restored":true,"under_replicated":[]}
+ok
+test_restart_between_offline_mark_and_repair (test_hdfs.HdfsTests.test_restart_between_offline_mark_and_repair) ... {"actor":"CHUNK_MANAGER","event":"file_sliced","file":"file.bin","size":21,"chunks":3,"chunk_size":8}
+{"actor":"HDFS_MASTER","event":"chunk_stored","chunk":104,"size":8,"nodes":["DataNode_1","DataNode_2"],"checksum_verified":true}
+{"actor":"HDFS_MASTER","event":"chunk_stored","chunk":105,"size":8,"nodes":["DataNode_2","DataNode_3"],"checksum_verified":true}
+{"actor":"HDFS_MASTER","event":"chunk_stored","chunk":106,"size":5,"nodes":["DataNode_3","DataNode_1"],"checksum_verified":true}
+{"actor":"HDFS_MASTER","event":"datanode_failed","node":"DataNode_2","affected":[104,105]}
+{"actor":"HDFS_MASTER","event":"under_replicated","chunk":104,"replicas":1,"target":2}
+{"actor":"HDFS_MASTER","event":"under_replicated","chunk":105,"replicas":1,"target":2}
+{"actor":"HDFS_MASTER","event":"replica_copied","chunk_id":104,"source":"DataNode_1","target":"DataNode_3","checksum_verified":true}
+{"actor":"HDFS_MASTER","event":"replica_copied","chunk_id":105,"source":"DataNode_3","target":"DataNode_1","checksum_verified":true}
+{"actor":"HDFS_MASTER","event":"replication_status","factor":2,"restored":true,"under_replicated":[]}
+ok
+test_sha256_known_value_and_invalid_replica (test_hdfs.HdfsTests.test_sha256_known_value_and_invalid_replica) ... ok
+test_unrecoverable_replica_is_reported_and_read_fails (test_hdfs.HdfsTests.test_unrecoverable_replica_is_reported_and_read_fails) ... {"actor":"CHUNK_MANAGER","event":"file_sliced","file":"small.bin","size":4,"chunks":1,"chunk_size":8}
+{"actor":"HDFS_MASTER","event":"chunk_stored","chunk":104,"size":4,"nodes":["DataNode_1","DataNode_2"],"checksum_verified":true}
+{"actor":"HDFS_MASTER","event":"datanode_failed","node":"DataNode_2","affected":[104]}
+{"actor":"HDFS_MASTER","event":"replica_invalid","chunk":104,"node":"DataNode_1"}
+{"actor":"HDFS_MASTER","event":"under_replicated","chunk":104,"replicas":0,"target":2}
+{"actor":"HDFS_MASTER","event":"replication_status","factor":2,"restored":false,"under_replicated":[104]}
+ok
+test_upload_with_insufficient_nodes_has_no_metadata (test_hdfs.HdfsTests.test_upload_with_insufficient_nodes_has_no_metadata) ... {"actor":"HDFS_MASTER","event":"datanode_failed","node":"DataNode_2","affected":[]}
+{"actor":"HDFS_MASTER","event":"replication_status","factor":2,"restored":true,"under_replicated":[]}
+{"actor":"HDFS_MASTER","event":"datanode_failed","node":"DataNode_1","affected":[]}
+{"actor":"HDFS_MASTER","event":"replication_status","factor":2,"restored":true,"under_replicated":[]}
+ok
+test_changed_mtime_invalidates_and_new_snapshot_can_be_loaded (test_nfs.CacheTests.test_changed_mtime_invalidates_and_new_snapshot_can_be_loaded) ... ok
+test_same_mtime_refreshes_ttl_and_preserves_contents (test_nfs.CacheTests.test_same_mtime_refreshes_ttl_and_preserves_contents) ... ok
+test_ttl_expires_at_exact_boundary (test_nfs.CacheTests.test_ttl_expires_at_exact_boundary) ... ok
+test_zero_ttl_requires_validation (test_nfs.CacheTests.test_zero_ttl_requires_validation) ... ok
+test_bad_length_and_truncated_are_rejected (test_nfs.ProtocolTests.test_bad_length_and_truncated_are_rejected) ... ok
+test_hand_written_length_and_payload (test_nfs.ProtocolTests.test_hand_written_length_and_payload) ... ok
+test_invalid_json_and_base64 (test_nfs.ProtocolTests.test_invalid_json_and_base64) ... ok
+test_two_frames_and_binary_round_trip (test_nfs.ProtocolTests.test_two_frames_and_binary_round_trip) ... ok
+test_lookup_missing_and_path_invalid (test_nfs.VfsTests.test_lookup_missing_and_path_invalid) ... ok
+test_mtime_increases_even_under_equal_clock_and_concurrency (test_nfs.VfsTests.test_mtime_increases_even_under_equal_clock_and_concurrency) ... ok
+test_open_read_write_getattr_close (test_nfs.VfsTests.test_open_read_write_getattr_close) ... ok
+test_open_unknown_handle (test_nfs.VfsTests.test_open_unknown_handle) ... ok
+test_read_and_close_require_session_open (test_nfs.VfsTests.test_read_and_close_require_session_open) ... ok
+test_unique_and_stable_non_path_handle (test_nfs.VfsTests.test_unique_and_stable_non_path_handle) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.924s
+
+OK

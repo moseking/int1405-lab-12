@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+storage/**/chunk_*.bin
+!storage/demo-verified/datanode_*/chunk_*.bin
+storage/metadata.json
+storage/**/.pending-*
+

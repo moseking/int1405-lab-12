@@ -1,0 +1,39 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local settings, keys and databases
+.env
+.env.*
+!.env.example
+.lab9/
+.lab10/
+.lab11/
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+
+# Local tools and temporary outputs
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+~$*
+run/
+*.zip
+*.rar
+
+runs/

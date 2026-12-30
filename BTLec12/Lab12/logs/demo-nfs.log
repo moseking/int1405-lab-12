@@ -1,0 +1,14 @@
+[SERVER] Listening on 127.0.0.1:54944, PID=13384
+[CLIENT_1] HELLO accepted over TCP, PID=15196
+[CLIENT_2] HELLO accepted over TCP, PID=18188
+[CLIENT_3] HELLO accepted over TCP, PID=22040
+[CLIENT_1] LOOKUP /docs/file.txt -> FileHandle=9b18d6dc0b3c466aaa426d2ee8cada37
+[CLIENT_1] OPEN -> cached locally, mtime=17000000, size=17
+[CLIENT_1] READ -> cache_hit, mtime=17000000
+[CLIENT_2] WRITE -> mtime=17000050 (write-through)
+[CLIENT_3] GETATTR before CLIENT_2 CLOSE -> mtime=17000050
+[CLIENT_2] CLOSE acknowledged, mtime=17000050
+[CLIENT_3] OPEN -> latest committed data, mtime=17000050
+[CLIENT_1] READ after TTL -> GETATTR reported 17000050 != 17000000; cache invalidated
+[CLIENT_1] READ RPC -> loaded and checked latest content: 'updated by CLIENT_2'
+[CLIENT_1] READ after TTL -> GETATTR mtime unchanged (17000050); cache retained

@@ -1,0 +1,12 @@
+test_01_live_connections_and_shared_file_handle (test_live.TcpTests.test_01_live_connections_and_shared_file_handle) ... ok
+test_02_close_to_open_and_two_ttl_outcomes (test_live.TcpTests.test_02_close_to_open_and_two_ttl_outcomes) ... ok
+test_03_nfs_errors_are_structured (test_live.TcpTests.test_03_nfs_errors_are_structured) ... ok
+test_04_malformed_envelope_and_unknown_op (test_live.TcpTests.test_04_malformed_envelope_and_unknown_op) ... ok
+test_05_hdfs_binary_rpc_physical_replication_and_recovery (test_live.TcpTests.test_05_hdfs_binary_rpc_physical_replication_and_recovery) ... ok
+test_06_hdfs_unknown_file_and_failed_node (test_live.TcpTests.test_06_hdfs_unknown_file_and_failed_node) ... ok
+test_write_through_before_close_and_open_with_fresh_cache (test_live.TcpTests.test_write_through_before_close_and_open_with_fresh_cache) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 6.036s
+
+OK

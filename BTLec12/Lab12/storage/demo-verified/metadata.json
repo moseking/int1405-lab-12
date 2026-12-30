@@ -1,0 +1,43 @@
+{
+  "config": {
+    "chunk_size": 8,
+    "factor": 2,
+    "version": 1
+  },
+  "files": {
+    "example.bin": [
+      {
+        "checksum": "8a851ff82ee7048ad09ec3847f1ddf44944104d2cbd17ef4e3db22c6785a0d45",
+        "chunk_id": 104,
+        "nodes": [
+          "DataNode_1",
+          "DataNode_3"
+        ],
+        "size": 8
+      },
+      {
+        "checksum": "34179de5450f6796386cb746cf0608b2a3356e937fb69e5e9ac0c6c29ef61a05",
+        "chunk_id": 105,
+        "nodes": [
+          "DataNode_1",
+          "DataNode_3"
+        ],
+        "size": 8
+      },
+      {
+        "checksum": "eac170b3d79eb67627a4775d7f13ec0dacd3f9cfdf4f49d1437df5eb1e76699f",
+        "chunk_id": 106,
+        "nodes": [
+          "DataNode_1",
+          "DataNode_3"
+        ],
+        "size": 5
+      }
+    ]
+  },
+  "next_id": 107,
+  "online": [
+    "DataNode_1",
+    "DataNode_3"
+  ]
+}

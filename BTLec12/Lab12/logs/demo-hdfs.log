@@ -1,0 +1,16 @@
+[SERVER] Listening on 127.0.0.1:54944, PID=13384
+[CLIENT_1] HELLO accepted over TCP, PID=15196
+[CLIENT_2] HELLO accepted over TCP, PID=18188
+[CLIENT_3] HELLO accepted over TCP, PID=22040
+[CHUNK_MANAGER] example.bin (21 bytes) -> [8, 8, 5] bytes, block size 8
+[HDFS_MASTER] Chunk 104 -> DataNode_1 + DataNode_2; both SHA-256 checks passed
+[HDFS_MASTER] Chunk 105 -> DataNode_2 + DataNode_3; both SHA-256 checks passed
+[HDFS_MASTER] Chunk 106 -> DataNode_3 + DataNode_1; both SHA-256 checks passed
+[HDFS_MASTER] DataNode_2 failed; marked unavailable
+[HDFS_MASTER] Chunk 104 had 1 live replica before repair
+[HDFS_MASTER] Chunk 105 had 1 live replica before repair
+[HDFS_MASTER] Chunk 104 copied DataNode_1 -> DataNode_3; SHA-256 verified
+[HDFS_MASTER] Chunk 105 copied DataNode_3 -> DataNode_1; SHA-256 verified
+[DataNode_1] On-disk reconstruction: 21 bytes, SHA-256=75aee9dcc9fbe7ddc9394f5bc5d38d9f5ad361f0520f7ceab59616e38f5950b5
+[DataNode_3] On-disk reconstruction: 21 bytes, SHA-256=75aee9dcc9fbe7ddc9394f5bc5d38d9f5ad361f0520f7ceab59616e38f5950b5
+[HDFS_MASTER] Replication factor 2 restored; HDFS_GET reassembled all 21 original bytes
