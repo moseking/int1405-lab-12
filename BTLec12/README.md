@@ -2,7 +2,7 @@
 
 **Attendance · Lab 12**
 
-[Thuyết minh theo rubric](reports/Lecture12_Thuyet_Minh_Lab.docx) · [Vết chạy](verification/demo.log) · [Ảnh log](verification/trace.png)
+[Lab Report theo rubric](reports/Lecture12_Lab_Report.docx) · [Vết chạy](verification/demo.log) · [Ảnh PowerShell](verification/powershell.png)
 
 Mô phỏng tra cứu tệp bằng File Handle, kiểm tra độ mới của cache và phục hồi bản sao khi DataNode gặp lỗi. Đối chiếu nội dung đọc lại với dữ liệu ban đầu.
 
@@ -34,7 +34,7 @@ Cache vẫn có thể cũ trong TTL. Các DataNode là thư mục trên cùng m�
 
 Các ví dụ bên dưới dùng cửa sổ PowerShell mới tại thư mục được chỉ định. Thư mục verification lưu lần chạy theo bảng chấm. Các log cũ được giữ để đối chiếu.
 
-Bài tập lý thuyết nằm trong Lect12_BTLyThuyet.docx. Phần thực hành **Distributed File System (NFS / HDFS Protocol) Simulator** nằm trong Lab12 và được mô tả trong reports/Lecture12_Thuyet_Minh_Lab.docx.
+Bài tập lý thuyết nằm trong Lect12_BTLyThuyet.docx. Phần thực hành **Distributed File System (NFS / HDFS Protocol) Simulator** nằm trong Lab12 và được mô tả trong reports/Lecture12_Lab_Report.docx.
 
 - [Hướng dẫn cài đặt, chạy và kiểm thử](Lab12/README.md)
 - [Log demo kết hợp](Lab12/logs/demo.log), [ảnh minh chứng](Lab12/screenshots/) và [kho replica đã kiểm tra](Lab12/storage/demo-verified/)

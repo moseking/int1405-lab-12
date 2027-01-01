@@ -1,6 +1,6 @@
 # INT1405 · Chương 12 — Distributed File System (NFS/HDFS) Simulator
 
-[Mã nguồn](BTLec12/Lab12/) · [Thuyết minh Word](BTLec12/reports/Lecture12_Thuyet_Minh_Lab.docx) · [Hướng dẫn chi tiết](BTLec12/README.md) · [Vết demo](BTLec12/verification/demo.log) · [Ảnh chạy](BTLec12/verification/powershell.png)
+[Bài tập lý thuyết](BTLec12/Lect12_BTLyThuyet.docx) · [Mã nguồn](BTLec12/Lab12/) · [Lab Report](BTLec12/reports/Lecture12_Lab_Report.docx) · [Hướng dẫn chi tiết](BTLec12/README.md) · [Vết demo](BTLec12/verification/demo.log) · [Ảnh chạy](BTLec12/verification/powershell.png)
 
 ## A. Thông tin học phần và sinh viên
 
@@ -53,9 +53,9 @@ Set-Location -LiteralPath .\BTLec12\Lab12
 python -B -m app.main demo --logs run
 ~~~
 
-### Ảnh chụp màn hình khi chạy
+### Chạy demo trên PowerShell
 
-![Kết quả chạy chương 12 trên PowerShell](BTLec12/verification/powershell.png)
+![Làm mới bộ nhớ đệm và khôi phục bản sao trên PowerShell](BTLec12/verification/powershell.png)
 
 Client kiểm tra mtime bằng GETATTR khi hết TTL. Sau khi DataNode_2 dừng, hệ thống khôi phục hai bản mỗi chunk và ghép lại 21 byte.
 
