@@ -1,6 +1,6 @@
 # INT1405 · Chương 12 — Distributed File System (NFS/HDFS) Simulator
 
-[Bài tập lý thuyết](BTLec12/Lect12_BTLyThuyet.docx) · [Mã nguồn](BTLec12/Lab12/) · [Lab Report](BTLec12/reports/Lecture12_Lab_Report.docx) · [Hướng dẫn chi tiết](BTLec12/README.md) · [Vết demo](BTLec12/verification/demo.log) · [Ảnh chạy](BTLec12/verification/powershell.png)
+[Bài tập lý thuyết](BTLec12/Lect12_BTLyThuyet.docx) · [Mã nguồn](BTLec12/Lab12/) · [Lab Report](BTLec12/reports/Lecture12_Lab_Report.docx) · [Hướng dẫn chi tiết](BTLec12/README.md) · [Vết demo](BTLec12/verification/demo.log) · [Xem 7 ảnh](#minh-chứng-thực-nghiệm)
 
 ## A. Thông tin học phần và sinh viên
 
@@ -53,12 +53,6 @@ Set-Location -LiteralPath .\BTLec12\Lab12
 python -B -m app.main demo --logs run
 ~~~
 
-### Chạy demo trên PowerShell
-
-![Làm mới bộ nhớ đệm và khôi phục bản sao trên PowerShell](BTLec12/verification/powershell.png)
-
-Client kiểm tra mtime bằng GETATTR khi hết TTL. Sau khi DataNode_2 dừng, hệ thống khôi phục hai bản mỗi chunk và ghép lại 21 byte.
-
 ### Kiểm thử
 
 ~~~powershell
@@ -82,3 +76,39 @@ Bộ kiểm thử có **30/30 ca đạt**. [Kiểm thử đơn vị](BTLec12/ver
 Cache vẫn có thể cũ trong TTL. Các DataNode là thư mục trên cùng một máy. Phục hồi cần ít nhất một nguồn đúng và đủ nút đích. Metadata NFS nằm trong RAM, chưa có nhất quán POSIX nghiêm ngặt.
 
 Trong bản nộp, trường storage ở dòng đầu log máy chủ đã được rút gọn để tránh công khai đường dẫn máy cá nhân. Các bản ghi RPC được giữ nguyên.
+
+### Minh chứng thực nghiệm
+
+#### Truy cập và cập nhật tệp
+
+![Ba client kết nối máy chủ](BTLec12/verification/powershell.png)
+
+**Hình 1.** Ba client kết nối qua TCP. Phiên chạy lần lượt kiểm tra cập nhật tệp và xử lý sự cố DataNode.
+
+![Kiểm tra bộ nhớ đệm NFS](BTLec12/Lab12/screenshots/demo-nfs.png)
+
+**Hình 2.** Client_3 mở lại tệp và đọc dữ liệu mới. Khi TTL hết, Client_1 thấy mtime thay đổi nên tải lại nội dung.
+
+#### Phục hồi sau sự cố DataNode
+
+![Khôi phục bản sao HDFS](BTLec12/Lab12/screenshots/demo-hdfs.png)
+
+**Hình 3.** Khi DataNode_2 dừng, hệ thống sao chép lại chunk 104 và 105 để mỗi chunk có hai bản.
+
+![Đối chiếu dữ liệu trên đĩa](BTLec12/Lab12/screenshots/replica-check.png)
+
+**Hình 4.** Các bản sao của cùng một chunk trên hai DataNode có cùng mã SHA-256.
+
+![Ghép tệp sau phục hồi](BTLec12/verification/trace.png)
+
+**Hình 5.** Ba chunk dài 8, 8 và 5 byte ghép lại thành tệp gốc 21 byte. Hệ số sao chép trở về 2.
+
+#### Kiểm thử tự động
+
+![Kiểm thử đơn vị hệ thống tệp](BTLec12/Lab12/screenshots/unit-tests.png)
+
+**Hình 6.** Cả 23 ca đơn vị đều đạt, gồm kiểm tra cache, RPC và sao chép dữ liệu.
+
+![Kiểm thử tích hợp hệ thống tệp](BTLec12/Lab12/screenshots/integration-tests.png)
+
+**Hình 7.** Bảy ca qua TCP đều đạt, bao gồm tra cứu handle, kiểm tra TTL và phục hồi bản sao.
